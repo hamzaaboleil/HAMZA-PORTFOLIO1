@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حمزة أبو ليل | بورتفوليو مصور فوتوغرافي</title>
+    <style>
+        :root {
+            --bg-dark: #0a0a0c;
+            --bg-card: #141418;
+            --gold: #d4af37;
+            --gold-light: #f3d066;
+            --text-main: #f5f5f7;
+            --text-muted: #a1a1aa;
+            --border-gold: rgba(212, 175, 55, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.7; }
+        
+        nav {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(10, 10, 12, 0.92); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .hero {
+            padding: 5rem 5% 4rem; max-width: 1200px; margin: auto;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3rem;
+        }
+        .hero-text { flex: 1 1 500px; }
+        .badge {
+            display: inline-block; padding: 0.35rem 1rem; border-radius: 50px;
+            background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold);
+            color: var(--gold-light); font-size: 0.9rem; margin-bottom: 1rem;
+        }
+        .hero-text h1 { font-size: 2.8rem; margin-bottom: 1rem; line-height: 1.3; }
+        .hero-text h1 span { color: var(--gold); }
+        .hero-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; max-width: 600px; }
+        .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .btn {
+            padding: 0.85rem 1.8rem; border-radius: 8px; font-weight: 700;
+            text-decoration: none; transition: all 0.3s; cursor: pointer; border: none; font-size: 1rem;
+        }
+        .btn-gold { background: linear-gradient(135deg, var(--gold), #b59020); color: #0a0a0c; }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3); }
+        .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.1); }
+
+        .hero-img { flex: 0 1 340px; margin: auto; text-align: center; }
+        .profile-frame {
+            width: 300px; height: 300px; margin: auto; border-radius: 50%;
+            padding: 8px; background: linear-gradient(135deg, var(--gold), #3a2e0b);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+        }
+        .profile-frame img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+            border: 4px solid var(--bg-dark);
+        }
+
+        .section { padding: 4rem 5%; max-width: 1250px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 2.5rem; }
+        .section-title h2 { font-size: 2.2rem; color: var(--gold); margin-bottom: 0.5rem; }
+        .section-title p { color: var(--text-muted); }
+
+        .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-bottom: 2.5rem; }
+        .filter-btn {
+            background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-gold);
+            padding: 0.6rem 1.4rem; border-radius: 50px; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--gold); color: #0a0a0c; border-color: var(--gold); }
+
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.8rem;
+        }
+        .gallery-card {
+            background: var(--bg-card); border: 1px solid var(--border-gold);
+            border-radius: 14px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;
+        }
+        .gallery-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.15); }
+        .gallery-card.hide { display: none; }
+        .card-img-wrap { position: relative; height: 230px; overflow: hidden; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-card:hover .card-img-wrap img { transform: scale(1.06); }
+        .card-overlay {
+            position: absolute; inset: 0; background: rgba(10, 10, 12, 0.55);
+            display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s;
+        }
+        .gallery-card:hover .card-overlay { opacity: 1; }
+        .card-overlay span {
+            background: var(--gold); color: #0a0a0c; padding: 0.4rem 1rem; border-radius: 20px; font-weight: 700; font-size: 0.9rem;
+        }
+        .card-body { padding: 1.3rem; }
+        .card-body h3 { color: var(--gold-light); font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .card-body p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .contact-box {
+            background: var(--bg-card); border: 1px solid var(--border-gold);
+            border-radius: 16px; padding: 2.5rem; max-width: 800px; margin: auto;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+        .form-group label { color: var(--gold-light); font-size: 0.95rem; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea {
+            background: #0a0a0c; border: 1px solid var(--border-gold); border-radius: 8px;
+            padding: 0.8rem; color: var(--text-main); font-size: 1rem; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+        .social-bar {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem;
+            padding-top: 1.5rem; border-top: 1px solid var(--border-gold);
+        }
+
+        .lightbox {
+            display: none; position: fixed; inset: 0; z-index: 999;
+            background: rgba(0, 0, 0, 0.92); padding: 2rem; align-items: center; justify-content: center;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox-content {
+            max-width: 850px; width: 100%; background: var(--bg-card);
+            border: 1px solid var(--gold); border-radius: 14px; overflow: hidden; position: relative;
+        }
+        .lightbox-content img { width: 100%; max-height: 65vh; object-fit: contain; background: #000; }
+        .lightbox-info { padding: 1.5rem; }
+        .lightbox-info h3 { color: var(--gold); margin-bottom: 0.5rem; }
+        .close-lb {
+            position: absolute; top: 12px; left: 15px; background: var(--gold); color: #000;
+            border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 1.3rem;
+            font-weight: bold; cursor: pointer;
+        }
+
+        footer {
+            text-align: center; padding: 2rem; border-top: 1px solid var(--border-gold);
+            color: var(--text-muted); font-size: 0.95rem; margin-top: 3rem;
+        }
+        @media (max-width: 700px) {
+            .hero-text h1 { font-size: 2.1rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">حمزة أبو ليل | Photography</div>
+        <ul class="nav-links">
+            <li><a href="#about">من أنا</a></li>
+            <li><a href="#gallery">معرض الأعمال</a></li>
+            <li><a href="#contact">احجز جلستك</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <span class="badge">مصور فوتوغرافي وتوثيقي</span>
+            <h1>أوثّق اللحظة بروحٍ فنية <span>حمزة أبو ليل</span></h1>
+            <p>أهلاً بكم في معرض أعمالي الرسمي. أؤمن بأن كل صورة تحمل قصة إنسانية تستحق أن تُروى بأعلى درجات الاحترافية، بدءاً من توثيق المبادرات المجتمعية والفعاليات التعليمية وصولاً إلى اللقطات الإبداعية والبورتريه.</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/963931761301" target="_blank" class="btn btn-gold">تواصل عبر واتساب</a>
+                <a href="https://www.facebook.com/Hamzah.Aboleil" target="_blank" class="btn btn-outline">حساب فيسبوك</a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <div class="profile-frame">
+                <img src="profile.jpg" alt="المصور حمزة أبو ليل">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <div class="section-title">
+            <h2>معرض الأعمال المختارة</h2>
+            <p>تصفّح اللقطات حسب الفئة واضغط على أي صورة لقراءة القصة خلفها</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">جميع الأعمال (22)</button>
+            <button class="filter-btn" onclick="filterGallery('education', this)">الأنشطة التعليمية والثقافية</button>
+            <button class="filter-btn" onclick="filterGallery('community', this)">المبادرات المجتمعية والرياضية</button>
+            <button class="filter-btn" onclick="filterGallery('chess', this)">الأنشطة الذهنية والشطرنج</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_1.jpg', 'شغف العلم والمعرفة', 'توثيق لتركيز طالبة أثناء حل معادلات الفيزياء على السبورة، بإضاءة طبيعية تبرز تفاصيل الكتابة والجهد الدراسي.')">
+        <div class="card-img-wrap">
+            <img src="edu_1.jpg" alt="شغف العلم والمعرفة" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>شغف العلم والمعرفة</h3>
+            <p>توثيق لتركيز طالبة أثناء حل معادلات الفيزياء على السبورة، بإضاءة طبيعية تبرز تفاصيل الكتابة والجهد الدراسي.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_2.jpg', 'رعاية الإبداع والطفولة', 'توثيق إنساني دافئ لمتطوعة ترشد طفلة أثناء الرسم والتلوين في مساحة تعليمية آمنة.')">
+        <div class="card-img-wrap">
+            <img src="edu_2.jpg" alt="رعاية الإبداع والطفولة" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>رعاية الإبداع والطفولة</h3>
+            <p>توثيق إنساني دافئ لمتطوعة ترشد طفلة أثناء الرسم والتلوين في مساحة تعليمية آمنة.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_3.jpg', 'ابتسامة أمل في قاعة الرسم', 'بورتريه عفوي لطفل يبتسم للكاميرا بثقة وسط أجواء تفاعلية مليئة بالألوان والنشاط.')">
+        <div class="card-img-wrap">
+            <img src="edu_3.jpg" alt="ابتسامة أمل في قاعة الرسم" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>ابتسامة أمل في قاعة الرسم</h3>
+            <p>بورتريه عفوي لطفل يبتسم للكاميرا بثقة وسط أجواء تفاعلية مليئة بالألوان والنشاط.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_4.jpg', 'سحر السينما والخيال', 'إضاءة درامية في قاعة مظلمة تبرز انغماس طفلة في مشاهدة عرض سينمائي على الشاشة الكبيرة.')">
+        <div class="card-img-wrap">
+            <img src="edu_4.jpg" alt="سحر السينما والخيال" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>سحر السينما والخيال</h3>
+            <p>إضاءة درامية في قاعة مظلمة تبرز انغماس طفلة في مشاهدة عرض سينمائي على الشاشة الكبيرة.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_5.jpg', 'تفاعل صفي ونقاش بنّاء', 'زاوية واسعة تبرز ديناميكية القاعة التدريبية وتفاعل المتدربين مع المحاضر.')">
+        <div class="card-img-wrap">
+            <img src="edu_5.jpg" alt="تفاعل صفي ونقاش بنّاء" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>تفاعل صفي ونقاش بنّاء</h3>
+            <p>زاوية واسعة تبرز ديناميكية القاعة التدريبية وتفاعل المتدربين مع المحاضر.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_6.jpg', 'تفاصيل التدوين والاجتهاد', 'تركيز قريب مع عزل ناعم للخلفية يوثق لحظة تدوين الملاحظات الدراسية بدقة.')">
+        <div class="card-img-wrap">
+            <img src="edu_6.jpg" alt="تفاصيل التدوين والاجتهاد" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>تفاصيل التدوين والاجتهاد</h3>
+            <p>تركيز قريب مع عزل ناعم للخلفية يوثق لحظة تدوين الملاحظات الدراسية بدقة.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_7.jpg', 'عمق التركيز والإصغاء', 'تكوين متعدد الطبقات يربط بين انتباه الطالبة في المقدمة وشرح المعلمة على السبورة في الخلفية.')">
+        <div class="card-img-wrap">
+            <img src="edu_7.jpg" alt="عمق التركيز والإصغاء" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>عمق التركيز والإصغاء</h3>
+            <p>تكوين متعدد الطبقات يربط بين انتباه الطالبة في المقدمة وشرح المعلمة على السبورة في الخلفية.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_8.jpg', 'مبادرة وطموح للمشاركة', 'لقطة معبّرة من خلف الطالب تسلط الضوء على يده المرفوعة رغبةً في الإجابة والمشاركة.')">
+        <div class="card-img-wrap">
+            <img src="edu_8.jpg" alt="مبادرة وطموح للمشاركة" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>مبادرة وطموح للمشاركة</h3>
+            <p>لقطة معبّرة من خلف الطالب تسلط الضوء على يده المرفوعة رغبةً في الإجابة والمشاركة.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="education" onclick="openLightbox('edu_9.jpg', 'ثقة وتفاعل في الصف', 'إضاءة جانبية دافئة تبرز تعابير الحماس والتركيز على وجوه الطلاب أثناء الدرس.')">
+        <div class="card-img-wrap">
+            <img src="edu_9.jpg" alt="ثقة وتفاعل في الصف" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>ثقة وتفاعل في الصف</h3>
+            <p>إضاءة جانبية دافئة تبرز تعابير الحماس والتركيز على وجوه الطلاب أثناء الدرس.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="community" onclick="openLightbox('community_1.jpg', 'حماس المبادرات الرياضية', 'لقطة حركية توثّق حيوية الشباب وانطلاقهم بروح الفريق الواحد في الشارع العام.')">
+        <div class="card-img-wrap">
+            <img src="community_1.jpg" alt="حماس المبادرات الرياضية" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>حماس المبادرات الرياضية</h3>
+            <p>لقطة حركية توثّق حيوية الشباب وانطلاقهم بروح الفريق الواحد في الشارع العام.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="community" onclick="openLightbox('community_2.jpg', 'يدٌ تبني وتنظّف', 'توثيق إنساني لجهود المتطوعين في إزالة الأنقاض وتنظيف الأحياء بروح التعاون.')">
+        <div class="card-img-wrap">
+            <img src="community_2.jpg" alt="يدٌ تبني وتنظّف" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>يدٌ تبني وتنظّف</h3>
+            <p>توثيق إنساني لجهود المتطوعين في إزالة الأنقاض وتنظيف الأحياء بروح التعاون.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="community" onclick="openLightbox('community_3.jpg', 'إعادة الحياة للشوارع', 'مشهد واسع يدمج بين العمل الآلي والجهد البشري الميداني لإعادة تأهيل الطريق.')">
+        <div class="card-img-wrap">
+            <img src="community_3.jpg" alt="إعادة الحياة للشوارع" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>إعادة الحياة للشوارع</h3>
+            <p>مشهد واسع يدمج بين العمل الآلي والجهد البشري الميداني لإعادة تأهيل الطريق.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="community" onclick="openLightbox('community_4.jpg', 'تفاصيل العطاء الميداني', 'تركيز قريب على تكاتف المتطوعين في تثبيت وتنظيم حاويات النظافة لخدمة الحي.')">
+        <div class="card-img-wrap">
+            <img src="community_4.jpg" alt="تفاصيل العطاء الميداني" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>تفاصيل العطاء الميداني</h3>
+            <p>تركيز قريب على تكاتف المتطوعين في تثبيت وتنظيم حاويات النظافة لخدمة الحي.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="community" onclick="openLightbox('community_5.jpg', 'عزيمة لا تعرف التعب', 'لقطة درامية وسط الغبار توثّق إصرار المتطوعات على تحسين البيئة المحيطة.')">
+        <div class="card-img-wrap">
+            <img src="community_5.jpg" alt="عزيمة لا تعرف التعب" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>عزيمة لا تعرف التعب</h3>
+            <p>لقطة درامية وسط الغبار توثّق إصرار المتطوعات على تحسين البيئة المحيطة.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="community" onclick="openLightbox('community_6.jpg', 'توجيهات ما قبل الانطلاق', 'لقطة من زاوية خلف كتف المدرب تبرز تفاعل اللاعبين الشباب وإنصاتهم لتعليمات الفريق في قلب الحي.')">
+        <div class="card-img-wrap">
+            <img src="community_6.jpg" alt="توجيهات ما قبل الانطلاق" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>توجيهات ما قبل الانطلاق</h3>
+            <p>لقطة من زاوية خلف كتف المدرب تبرز تفاعل اللاعبين الشباب وإنصاتهم لتعليمات الفريق في قلب الحي.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="community" onclick="openLightbox('community_7.jpg', 'صفوف التنظيم والتعاون', 'تكوين متعدد الطبقات يظهر المتطوعين بالسترات الحمراء وهم ينظمون الفعالية الرياضية بروح المسؤولية.')">
+        <div class="card-img-wrap">
+            <img src="community_7.jpg" alt="صفوف التنظيم والتعاون" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>صفوف التنظيم والتعاون</h3>
+            <p>تكوين متعدد الطبقات يظهر المتطوعين بالسترات الحمراء وهم ينظمون الفعالية الرياضية بروح المسؤولية.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="community" onclick="openLightbox('community_8.jpg', 'صورة تذكارية للعطاء والنجاح', 'توثيق جماعي يجمع الكادر التطوعي والأطفال المستفيدين أمام مقر المبادرة بابتسامات تعكس أثر العمل المجتمعي.')">
+        <div class="card-img-wrap">
+            <img src="community_8.jpg" alt="صورة تذكارية للعطاء والنجاح" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>صورة تذكارية للعطاء والنجاح</h3>
+            <p>توثيق جماعي يجمع الكادر التطوعي والأطفال المستفيدين أمام مقر المبادرة بابتسامات تعكس أثر العمل المجتمعي.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="chess" onclick="openLightbox('chess_1.jpg', 'خطوة نحو التفكير الاستراتيجي', 'زاوية منخفضة تبرز تباين قطع الشطرنج مع عمق ميدان ضحل يركّز على اللحظة الحاسمة قبل تحريك البيدق.')">
+        <div class="card-img-wrap">
+            <img src="chess_1.jpg" alt="خطوة نحو التفكير الاستراتيجي" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>خطوة نحو التفكير الاستراتيجي</h3>
+            <p>زاوية منخفضة تبرز تباين قطع الشطرنج مع عمق ميدان ضحل يركّز على اللحظة الحاسمة قبل تحريك البيدق.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="chess" onclick="openLightbox('chess_2.jpg', 'فرحة الإنجاز والمشاركة', 'بورتريه عفوي يفيض بالطاقة الإيجابية لطفلة ترفع يدها بحماس أثناء حصة تدريبية.')">
+        <div class="card-img-wrap">
+            <img src="chess_2.jpg" alt="فرحة الإنجاز والمشاركة" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>فرحة الإنجاز والمشاركة</h3>
+            <p>بورتريه عفوي يفيض بالطاقة الإيجابية لطفلة ترفع يدها بحماس أثناء حصة تدريبية.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="chess" onclick="openLightbox('chess_3.jpg', 'تركيز يتحدى الصعاب', 'لحظة تأمل عميق وتدوين للملاحظات تعكس شغف الجيل الجديد بالتعلّم والتخطيط.')">
+        <div class="card-img-wrap">
+            <img src="chess_3.jpg" alt="تركيز يتحدى الصعاب" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>تركيز يتحدى الصعاب</h3>
+            <p>لحظة تأمل عميق وتدوين للملاحظات تعكس شغف الجيل الجديد بالتعلّم والتخطيط.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="chess" onclick="openLightbox('chess_4.jpg', 'لحظة الحسم على الرقعة', 'تكوين متوازن يلتقط دقة الحركة والتركيز العالي أثناء نقل قطعة الرخ.')">
+        <div class="card-img-wrap">
+            <img src="chess_4.jpg" alt="لحظة الحسم على الرقعة" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>لحظة الحسم على الرقعة</h3>
+            <p>تكوين متوازن يلتقط دقة الحركة والتركيز العالي أثناء نقل قطعة الرخ.</p>
+        </div>
+    </div>
+    <div class="gallery-card" data-category="chess" onclick="openLightbox('chess_5.jpg', 'نقلة تكتيكية حاسمة', 'زاوية منخفضة على مستوى رقعة الشطرنج تلتقط لحظة تحريك القطعة وسط ترقّب اللاعبين في الخلفية.')">
+        <div class="card-img-wrap">
+            <img src="chess_5.jpg" alt="نقلة تكتيكية حاسمة" loading="lazy">
+            <div class="card-overlay"><span>عرض التفاصيل</span></div>
+        </div>
+        <div class="card-body">
+            <h3>نقلة تكتيكية حاسمة</h3>
+            <p>زاوية منخفضة على مستوى رقعة الشطرنج تلتقط لحظة تحريك القطعة وسط ترقّب اللاعبين في الخلفية.</p>
+        </div>
+    </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="section-title">
+            <h2>حجز جلسة تصوير أو تغطية فعالية</h2>
+            <p>أرسل تفاصيل طلبك وسيتحول مباشرة إلى محادثة واتساب مع المصور</p>
+        </div>
+
+        <div class="contact-box">
+            <form onsubmit="sendWhatsApp(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="clientName" required placeholder="أدخل اسمك">
+                    </div>
+                    <div class="form-group">
+                        <label>نوع التصوير المطلوب</label>
+                        <select id="shootType">
+                            <option value="تغطية فعالية أو مبادرة">تغطية فعالية أو مبادرة</option>
+                            <option value="جلسة بورتريه شخصية">جلسة بورتريه شخصية</option>
+                            <option value="توثيق أنشطة تعليمية وورشات">توثيق أنشطة تعليمية وورشات</option>
+                            <option value="تصوير مناسبات خاصة">تصوير مناسبات خاصة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>تفاصيل إضافية (المكان، التاريخ، الملاحظات)</label>
+                    <textarea id="clientNotes" rows="3" placeholder="اكتب تفاصيل الجلسة المطلوبة هنا..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%;">إرسال الطلب عبر واتساب الآن</button>
+            </form>
+
+            <div class="social-bar">
+                <a href="https://wa.me/963931761301" target="_blank" class="btn btn-outline">واتساب: 0931761301</a>
+                <a href="https://www.facebook.com/Hamzah.Aboleil" target="_blank" class="btn btn-outline">فيسبوك: Hamzah.Aboleil</a>
+                <a href="https://www.instagram.com/hamza.aboleil_official48" target="_blank" class="btn btn-outline">إنستغرام: hamza.aboleil_official48</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+        <div class="lightbox-content">
+            <button class="close-lb" onclick="closeLightbox()">×</button>
+            <img id="lbImg" src="" alt="">
+            <div class="lightbox-info">
+                <h3 id="lbTitle"></h3>
+                <p id="lbDesc" style="color: var(--text-muted);"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة © 2026 المصور الفوتوغرافي حمزة أبو ليل
+    </footer>
+
+    <script>
+        function filterGallery(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.gallery-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hide');
+                } else {
+                    card.classList.add('hide');
+                }
+            });
+        }
+
+        function openLightbox(src, title, desc) {
+            document.getElementById('lbImg').src = src;
+            document.getElementById('lbTitle').textContent = title;
+            document.getElementById('lbDesc').textContent = desc;
+            document.getElementById('lightbox').classList.add('open');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        function sendWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value;
+            const type = document.getElementById('shootType').value;
+            const notes = document.getElementById('clientNotes').value;
+            const msg = `مرحباً مصور حمزة، معك ${name}.%0Aأرغب بحجز: ${type}%0Aالتفاصيل: ${notes}`;
+            window.open(`https://wa.me/963931761301?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
